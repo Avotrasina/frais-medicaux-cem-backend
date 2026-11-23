@@ -10,6 +10,7 @@ import { UpdateAgentUseCase } from './use-cases/agent.update.js';
 import { DeleteAgentUseCase } from './use-cases/agent.delete.js';
 import { ReadAgentUseCase } from './use-cases/agent.read.js';
 import { GetAgentCardUseCase } from './use-cases/agent.get-card.js';
+import { RetireAgentUseCase } from './use-cases/agent.retire.js';
 import { OrganizationalStructureModule } from '../organizational-structure/organizational-structure.module.js';
 
 @Module({
@@ -28,6 +29,7 @@ import { OrganizationalStructureModule } from '../organizational-structure/organ
     DeleteAgentUseCase,
     ReadAgentUseCase,
     GetAgentCardUseCase,
+    RetireAgentUseCase,
   ],
   exports: [AgentRepository],
 })

@@ -28,6 +28,7 @@ import {
 import { SaveAgentUseCase } from './use-cases/agent.save.js';
 import { UpdateAgentUseCase } from './use-cases/agent.update.js';
 import { GetAgentCardUseCase } from './use-cases/agent.get-card.js';
+import {RetireAgentUseCase} from './use-cases/agent.retire.js'
 import type {
   AgentUpdatePartial,
   AgentUpdateProfCard,
@@ -58,6 +59,7 @@ export class AgentController {
     private readonly deleteAgentUseCase: DeleteAgentUseCase,
     private readonly readAgentUseCase: ReadAgentUseCase,
     private readonly getAgentCardUseCase: GetAgentCardUseCase,
+    private readonly retireAgentUseCase: RetireAgentUseCase,
   ) {}
 
   @Post()
@@ -96,6 +98,15 @@ export class AgentController {
     };
 
     await this.updateAgentUseCase.updatePartial(inputUseCase);
+  }
+
+  @Patch(':matricule/retire')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @ApiNoContentResponse({ description: 'Agent retiré.' })
+  async retire(
+    @Param('matricule', ParseIntPipe) matricule: number
+  ): Promise<void> {
+    await this.retireAgentUseCase.retireAgent(matricule);
   }
 
   @Patch(':matricule/card')

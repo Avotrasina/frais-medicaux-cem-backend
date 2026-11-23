@@ -329,6 +329,14 @@ export class AgentRepository {
     return mapAgentToRead(updated);
   }
 
+  async retireAgent(id: number, tx?: DbClient): Promise<ReadAgent> {
+    const updated = await this.client(tx).agent.update({
+      where: { id },
+      data: { agentType: 'AGENT_RETRAITE', structureID: null, serviceID: null, fonction: null },
+    });
+    return mapAgentToRead(updated);
+  }
+
   async updateProfCard(
     id: number,
     newCardPath: string,
